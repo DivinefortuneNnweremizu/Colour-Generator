@@ -1,0 +1,303 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Anchor for absolute children like floating btn */
+}
+
+/* Palette Area (Full Screen Columns) */
+.palette {
+    display: flex;
+    width: 100%;
+    height: 100%; /* occupy all available vertical space */
+    flex: 1;
+}
+
+.col {
+    flex: 1; /* each creates 1/5th width */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically */
+    align-items: center;
+    position: relative;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+}
+
+/* Text and Headings */
+.hex-code {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    user-select: none;
+}
+
+.hex-code:hover {
+    transform: scale(1.1);
+    background-color: rgba(255,255,255,0.2);
+}
+
+.hex-code:active {
+    transform: scale(0.95);
+}
+
+/* Buttons inside columns (lock, copy) */
+.col .lock-btn,
+.col .copy-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin: 10px 0;
+    opacity: 0;
+    transition: all 0.2s ease;
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.col:hover .lock-btn,
+.col:hover .copy-btn {
+    opacity: 0.7;
+}
+
+.col .lock-btn:hover,
+.col .copy-btn:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.2);
+}
+
+.material-icons-outlined {
+    font-size: 1.8rem;
+    pointer-events: none; /* let click pass through to button */
+}
+
+/* Navbar */
+.navbar {
+    height: 70px;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    z-index: 1000;
+}
+
+.logo {
+    /* Reset absolute positioning from previous step */
+    position: static;
+    font-family: 'Zain', sans-serif;
+    font-size: 32px;
+    color: #000;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+    pointer-events: auto;
+    flex-shrink: 0;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-left: auto; /* Force to right */
+}
+
+.library-panel {
+    border-right: 1px solid #ddd; /* Separator */
+    padding-right: 20px;
+    margin-right: 10px;
+    display: flex;
+    gap: 20px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group label {
+    font-size: 0.9rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.harmony-select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    outline: none;
+    background-color: #fafafa;
+    transition: all 0.2s;
+}
+
+.harmony-select:hover {
+    border-color: #aaa;
+}
+
+.harmony-select:focus {
+    border-color: #000;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    transition: all 0.2s;
+}
+
+.icon-btn:hover:not(:disabled) {
+    background-color: #f0f0f0;
+    color: #000;
+    border-color: #aaa;
+}
+
+.icon-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Floating Generate Button */
+.floating-action {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 999;
+}
+
+.generate-btn {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 50px; /* Pill shape */
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    background-color: #222;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.generate-btn:active {
+    transform: translateY(1px);
+}
+
+.hint {
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Accessibility / Contrast Helpers */
+/* Will be toggled by JS on the '.col' element */
+.text-dark h2,
+.text-dark span,
+.text-dark .copy-btn,
+.text-dark .lock-btn {
+    color: #000000;
+}
+
+.text-light h2,
+.text-light span,
+.text-light .copy-btn,
+.text-light .lock-btn {
+    color: #ffffff;
+}
+
+/* Toast Notification */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .palette {
+        flex-direction: column;
+    }
+    
+    .col {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 0 2rem;
+    }
+
+    .hex-code {
+        margin: 0;
+    }
+    
+    .toolbar {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .col .lock-btn,
+    .col .copy-btn {
+        opacity: 1; /* Always show on touch devices */
+    }
+}
+

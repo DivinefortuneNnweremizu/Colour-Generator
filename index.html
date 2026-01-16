@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Color Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Zain:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+</head>
+<body>
+    <nav class="navbar">
+        <h1 class="logo">Cool Color</h1>
+        
+        <div class="nav-controls">
+            <div class="library-panel">
+                <div class="control-group">
+                    <label for="harmony-select">Harmony:</label>
+                    <select id="harmony-select" class="harmony-select">
+                        <option value="random">Random Rules</option>
+                        <option value="monochromatic">Monochromatic</option>
+                        <option value="analogous">Analogous</option>
+                        <option value="complementary">Complementary</option>
+                        <option value="triadic">Triadic</option>
+                        <option value="split-complementary">Split Complem.</option>
+                        <option value="square">Square</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <label for="format-select">Format:</label>
+                    <select id="format-select" class="harmony-select">
+                        <option value="hex">HEX</option>
+                        <option value="rgb">RGB</option>
+                        <option value="hsl">HSL</option>
+                        <option value="hsb">HSB</option>
+                        <option value="cmyk">CMYK</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="undo-btn" class="icon-btn" title="Undo" disabled>
+                    <span class="material-icons-outlined">undo</span>
+                </button>
+                <button id="redo-btn" class="icon-btn" title="Redo" disabled>
+                    <span class="material-icons-outlined">redo</span>
+                </button>
+            </div>
+            
+            <p class="hint">Press Spacebar</p>
+        </div>
+    </nav>
+
+    <div class="palette" id="palette">
+        <!-- Columns will be injected here by JS, but we put initial static ones for structure -->
+        <div class="col">
+            <h2 class="hex-code" data-color="#ff0000">#FF0000</h2>
+            <button class="lock-btn"><span class="material-icons-outlined">lock_open</span></button>
+            <button class="copy-btn"><span class="material-icons-outlined">content_copy</span></button>
+        </div>
+        <div class="col">
+            <h2 class="hex-code" data-color="#00ff00">#00FF00</h2>
+            <button class="lock-btn"><span class="material-icons-outlined">lock_open</span></button>
+            <button class="copy-btn"><span class="material-icons-outlined">content_copy</span></button>
+        </div>
+        <div class="col">
+            <h2 class="hex-code" data-color="#0000ff">#0000FF</h2>
+            <button class="lock-btn"><span class="material-icons-outlined">lock_open</span></button>
+            <button class="copy-btn"><span class="material-icons-outlined">content_copy</span></button>
+        </div>
+        <div class="col">
+            <h2 class="hex-code" data-color="#ffff00">#FFFF00</h2>
+            <button class="lock-btn"><span class="material-icons-outlined">lock_open</span></button>
+            <button class="copy-btn"><span class="material-icons-outlined">content_copy</span></button>
+        </div>
+        <div class="col">
+            <h2 class="hex-code" data-color="#00ffff">#00FFFF</h2>
+            <button class="lock-btn"><span class="material-icons-outlined">lock_open</span></button>
+            <button class="copy-btn"><span class="material-icons-outlined">content_copy</span></button>
+        </div>
+    </div>
+    
+    <div class="floating-action">
+        <button id="generate-btn" class="generate-btn">
+            <span class="material-icons-outlined">cached</span> Generate Palette
+        </button>
+    </div>
+
+    <div id="toast" class="toast">Color copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
